@@ -1,0 +1,55 @@
+{
+  "id": "apick-holiday-calendar-export",
+  "bin": "holiday-calendar-export",
+  "title": "공휴일 달력 내보내기",
+  "description": "월 목록의 공휴일·대체공휴일 이름과 날짜를 CSV 로 내려받아 근무일 계산·일정 시스템에 씁니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "yyyymm"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/holiday_info",
+      "params": {
+        "year": "{input.year}",
+        "month": "{input.month}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "날짜",
+      "path": [
+        "date"
+      ],
+      "fmt": "date"
+    },
+    {
+      "name": "이름",
+      "path": [
+        "dateName"
+      ]
+    },
+    {
+      "name": "휴일",
+      "path": [
+        "isHoliday"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "result"
+    ]
+  },
+  "summary": [
+    {
+      "type": "count_by",
+      "col": "이름",
+      "title": "공휴일"
+    }
+  ]
+}

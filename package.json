@@ -1,0 +1,25 @@
+{
+  "name": "apick-holiday-calendar-export",
+  "version": "1.0.0",
+  "description": "공휴일 달력 내보내기 — 월 목록의 공휴일·대체공휴일 이름과 날짜를 CSV 로 내려받아 근무일 계산·일정 시스템에 씁니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "holiday-calendar-export": "bin/holiday-calendar-export.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/holiday-calendar-export.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "calendar",
+    "holiday"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}
